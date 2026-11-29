@@ -38,18 +38,8 @@
       "artist": "The Strokes"
     },
     {
-      "id": "302987570",
-      "title": "Automatic Stop",
-      "artist": "The Strokes"
-    },
-    {
       "id": "269080525",
       "title": "Someday",
-      "artist": "The Strokes"
-    },
-    {
-      "id": "302987573",
-      "title": "You Talk Way Too Much",
       "artist": "The Strokes"
     },
     {
@@ -78,16 +68,6 @@
       "artist": "The Strokes"
     },
     {
-      "id": "1498121718",
-      "title": "Selfless",
-      "artist": "The Strokes"
-    },
-    {
-      "id": "601140646",
-      "title": "Call It Fate, Call It Karma",
-      "artist": "The Strokes"
-    },
-    {
       "id": "1498121953",
       "title": "Not The Same Anymore",
       "artist": "The Strokes"
@@ -103,6 +83,36 @@
       "artist": "The Strokes"
     },
     {
+      "id": "302987570",
+      "title": "Automatic Stop",
+      "artist": "The Strokes"
+    },
+    {
+      "id": "1891161447",
+      "title": "Lonely in the Future",
+      "artist": "The Strokes"
+    },
+    {
+      "id": "1498121718",
+      "title": "Selfless",
+      "artist": "The Strokes"
+    },
+    {
+      "id": "601140646",
+      "title": "Call It Fate, Call It Karma",
+      "artist": "The Strokes"
+    },
+    {
+      "id": "299740716",
+      "title": "Ask Me Anything",
+      "artist": "The Strokes"
+    },
+    {
+      "id": "328074597",
+      "title": "The Predatory Wasp of the Palisades Is Out to Get Us!",
+      "artist": "Sufjan Stevens"
+    },
+    {
       "id": "581797964",
       "title": "Machu Picchu",
       "artist": "The Strokes"
@@ -116,16 +126,6 @@
       "id": "601140645",
       "title": "Happy Ending",
       "artist": "The Strokes"
-    },
-    {
-      "id": "299740716",
-      "title": "Ask Me Anything",
-      "artist": "The Strokes"
-    },
-    {
-      "id": "328074597",
-      "title": "The Predatory Wasp of the Palisades Is Out to Get Us!",
-      "artist": "Sufjan Stevens"
     }
   ]
 }
