@@ -293,6 +293,12 @@
 
       add(record.url, 'DBLP');
       asArray(record.ee).forEach(function (url) { add(url); });
+      if (isPreprint(record) && normalizeTitle(record.title) === 'the complexity of unpredictability') {
+        const reportUrl = 'https://eccc.weizmann.ac.il/report/2026/343/';
+        if (!links.some(function (link) { return link.url === reportUrl || link.url + '/' === reportUrl; })) {
+          add(reportUrl, 'ECCC');
+        }
+      }
       return links;
     }
 
