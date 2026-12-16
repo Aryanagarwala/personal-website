@@ -277,7 +277,7 @@
       }
     }
 
-    function linksFor(record) {
+    function linksFor(record, includeReport = false) {
       const links = [];
       const seen = new Set();
 
@@ -293,7 +293,7 @@
 
       add(record.url, 'DBLP');
       asArray(record.ee).forEach(function (url) { add(url); });
-      if (isPreprint(record) && normalizeTitle(record.title) === 'the complexity of unpredictability') {
+      if (includeReport && isPreprint(record) && normalizeTitle(record.title) === 'the complexity of unpredictability') {
         const reportUrl = 'https://eccc.weizmann.ac.il/report/2026/343/';
         if (!links.some(function (link) { return link.url === reportUrl || link.url + '/' === reportUrl; })) {
           add(reportUrl, 'ECCC');
@@ -366,7 +366,7 @@
       label.textContent = versionLabel(record);
       row.appendChild(label);
 
-      const links = linksFor(record);
+      const links = linksFor(record, true);
       if (links.length) {
         const linksContainer = document.createElement('span');
         linksContainer.className = 'pub-links';
