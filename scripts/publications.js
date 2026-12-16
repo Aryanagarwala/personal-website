@@ -455,6 +455,39 @@
       list.setAttribute('aria-busy', 'false');
     }
 
+    // The generated list is usable even when the live DBLP request fails.
+    // Apply supplemental links to that list without replacing its entries.
+    function updateStaticPublicationLinks() {
+      if (!list) return;
+      supplementalPublications.forEach(function (record) {
+        const editions = new Set(asArray(record.ee).map(linkUrl));
+        const extras = asArray(record.additionalVersionLinks).map(linkUrl);
+        if (!extras.length) return;
+
+        Array.from(list.querySelectorAll('.pub-version .pub-links')).forEach(function (container) {
+          const existing = Array.from(container.querySelectorAll('a')).map(function (link) {
+            return link.getAttribute('href') || '';
+          });
+          if (!existing.some(function (url) { return editions.has(url); })) return;
+
+          const seen = new Set(existing.map(function (url) { return url.replace(/\/$/, ''); }));
+          extras.forEach(function (url) {
+            const comparable = url.replace(/\/$/, '');
+            if (!/^https?:\/\//i.test(url) || seen.has(comparable)) return;
+            const link = document.createElement('a');
+            link.href = url;
+            link.target = '_blank';
+            link.rel = 'noreferrer';
+            link.textContent = classifyLink(url);
+            container.appendChild(link);
+            seen.add(comparable);
+          });
+        });
+      });
+    }
+
+    updateStaticPublicationLinks();
+
     return { render, recordsFromPayload };
   }
 
