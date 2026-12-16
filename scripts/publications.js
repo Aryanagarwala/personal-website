@@ -30,7 +30,8 @@
       year: '2026',
       venue: 'CoRR',
       type: 'Informal Publications',
-      ee: 'https://arxiv.org/abs/2611.05956'
+      ee: 'https://arxiv.org/abs/2611.05956',
+      additionalVersionLinks: ['https://eccc.weizmann.ac.il/report/2026/343/']
     }];
     // Exact publication dates break ties within a year, including after DBLP indexing.
     const publicationDatesByTitle = {
@@ -277,7 +278,7 @@
       }
     }
 
-    function linksFor(record) {
+    function linksFor(record, includeAdditionalLinks = false) {
       const links = [];
       const seen = new Set();
 
@@ -293,6 +294,17 @@
 
       add(record.url, 'DBLP');
       asArray(record.ee).forEach(function (url) { add(url); });
+      if (includeAdditionalLinks && isPreprint(record)) {
+        const supplement = supplementalPublications.find(function (candidate) {
+          return samePaper(record, candidate);
+        });
+        asArray(supplement && supplement.additionalVersionLinks).forEach(function (url) {
+          const comparable = linkUrl(url).replace(/\/$/, '');
+          if (!links.some(function (link) { return link.url.replace(/\/$/, '') === comparable; })) {
+            add(url);
+          }
+        });
+      }
       return links;
     }
 
@@ -360,7 +372,7 @@
       label.textContent = versionLabel(record);
       row.appendChild(label);
 
-      const links = linksFor(record);
+      const links = linksFor(record, true);
       if (links.length) {
         const linksContainer = document.createElement('span');
         linksContainer.className = 'pub-links';
