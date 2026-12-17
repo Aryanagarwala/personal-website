@@ -355,10 +355,6 @@
       text-decoration-color: currentColor;
     }
 
-    .publication-error {
-      color: var(--muted);
-    }
-
     .pub-talks {
       display: flex;
       flex-wrap: wrap;
@@ -611,6 +607,7 @@
         <div>
           <div class="publications-head">
             <h2>Publications</h2>
+            <span class="publications-source">Updated automatically from <a href="https://dblp.org/pid/395/6483">DBLP</a> by GitHub Actions.</span>
           </div>
           <ul class="publications" id="dblp-publications" aria-busy="false">
             <li><span class="pub-venue">Preprint 2026</span><div class="pub-title"><a rel="noreferrer" target="_blank" href="https://arxiv.org/abs/2611.05956">The Complexity of Unpredictability</a></div><div class="pub-authors">Aryan Agarwala, Dani Dorfman</div><div class="pub-versions"><div class="pub-version"><span class="pub-version-label">Preprint 2026</span><span class="pub-links"><a rel="noreferrer" target="_blank" href="https://arxiv.org/abs/2611.05956">arXiv</a><a rel="noreferrer" target="_blank" href="https://eccc.weizmann.ac.il/report/2026/343/">ECCC</a></span></div></div><div class="pub-talks"><a aria-label="Open talk by Aryan Agarwala" rel="noreferrer" target="_blank" href="https://simons.berkeley.edu/talks/aryan-agarwala-max-planck-institute-informatics-2026-10-27" class="pub-talk">Talk by Aryan Agarwala</a></div></li>
@@ -619,7 +616,6 @@
             <li><span class="pub-venue">FOCS 2025 · Preprint 2025 · Electron. Colloquium Comput. Complex. 2025</span><div class="pub-title"><a rel="noreferrer" target="_blank" href="https://doi.org/10.1109/FOCS63196.2025.00022">Bipartite Matching is in Catalytic Logspace</a></div><div class="pub-authors">Aryan Agarwala, Ian Mertz</div><div class="pub-versions"><div class="pub-version"><span class="pub-version-label">FOCS 2025</span><span class="pub-links"><a rel="noreferrer" target="_blank" href="https://dblp.org/rec/conf/focs/AgarwalaM25">DBLP</a><a rel="noreferrer" target="_blank" href="https://doi.org/10.1109/FOCS63196.2025.00022">DOI</a></span></div><div class="pub-version"><span class="pub-version-label">Preprint 2025</span><span class="pub-links"><a rel="noreferrer" target="_blank" href="https://dblp.org/rec/journals/corr/abs-2504-09991">DBLP</a><a rel="noreferrer" target="_blank" href="https://doi.org/10.48550/arXiv.2504.09991">arXiv</a></span></div><div class="pub-version"><span class="pub-version-label">Electron. Colloquium Comput. Complex. 2025</span><span class="pub-links"><a rel="noreferrer" target="_blank" href="https://dblp.org/rec/journals/eccc/AgarwalaM25">DBLP</a><a rel="noreferrer" target="_blank" href="https://eccc.weizmann.ac.il/report/2025/048">ECCC</a></span></div></div><div class="pub-talks"><a aria-label="Open talk by Ian Mertz" rel="noreferrer" target="_blank" href="https://youtu.be/8nUpLv4t28I" class="pub-talk">Talk by Ian Mertz</a></div></li>
             <li><span class="pub-venue">Preprint 2024</span><div class="pub-title"><a rel="noreferrer" target="_blank" href="https://doi.org/10.48550/arXiv.2412.19249">A Space Lower Bound for Approximate Membership with Duplicate Insertions or Deletions of Nonelements</a></div><div class="pub-authors">Aryan Agarwala, Guy Even</div><div class="pub-versions"><div class="pub-version"><span class="pub-version-label">Preprint 2024</span><span class="pub-links"><a rel="noreferrer" target="_blank" href="https://dblp.org/rec/journals/corr/abs-2412-19249">DBLP</a><a rel="noreferrer" target="_blank" href="https://doi.org/10.48550/arXiv.2412.19249">arXiv</a></span></div></div><div class="pub-talks"></div></li>
           </ul>
-          <noscript><p class="publication-error"><a href="https://dblp.org/pid/395/6483">View publications on dblp</a></p></noscript>
         </div>
       </div>
     </section>
@@ -723,7 +719,6 @@
     </div>
   </footer>
 
-  <script src="./scripts/publications.js"></script>
   <script>
     (function () {
       const email = ['aryan', 'agarwalas dot in'].join(' at ');
@@ -734,115 +729,6 @@
         emailLink.textContent = email;
       }
       if (contactLink) contactLink.href = 'mailto:aryan@agarwalas.in';
-      const list = document.getElementById('dblp-publications');
-      if (!list) return;
-
-      const profileUrl = 'https://dblp.org/pid/395/6483';
-      const cacheUrl = './dblp-cache.json';
-      const { render, recordsFromPayload } = createPublicationRenderer(document, DOMParser);
-      const query = 'author:Aryan_Agarwala:';
-      const callbackName = '__aryanDblp_' + Date.now().toString(36);
-      const endpoint = 'https://dblp.org/search/publ/api' +
-        '?q=' + encodeURIComponent(query) +
-        '&format=jsonp&h=1000&c=0&callback=' + encodeURIComponent(callbackName);
-      let hasRendered = list.querySelector('li') !== null;
-      let cacheRequestFinished = false;
-      let liveRequestFinished = false;
-      let liveResponseRendered = false;
-      let requestScript;
-      let requestTimer;
-
-      function showFailure() {
-        if (hasRendered || !cacheRequestFinished || !liveRequestFinished) return;
-        hasRendered = true;
-        list.setAttribute('aria-busy', 'false');
-        list.innerHTML = '';
-
-        const item = document.createElement('li');
-        item.className = 'publication-error';
-        item.append('The bibliography could not be loaded right now. ');
-        const link = document.createElement('a');
-        link.href = profileUrl;
-        link.target = '_blank';
-        link.rel = 'noreferrer';
-        link.textContent = 'View publications on dblp';
-        item.appendChild(link);
-        item.append('.');
-        list.appendChild(item);
-        cleanup();
-      }
-
-      function loadCachedResponse() {
-        fetch(cacheUrl, {
-          cache: 'no-store',
-          credentials: 'same-origin',
-          headers: { 'Accept': 'application/json' }
-        })
-          .then(function (response) {
-            if (!response.ok) throw new Error('cached dblp response is unavailable');
-            return response.text();
-          })
-          .then(function (text) {
-            if (!text || text.length > 2000000) {
-              throw new Error('cached dblp response has an invalid size');
-            }
-            const payload = JSON.parse(text);
-            if (!recordsFromPayload(payload)) {
-              throw new Error('cached dblp response is invalid');
-            }
-            if (liveResponseRendered) return;
-            render(payload);
-            hasRendered = true;
-          })
-          .catch(function () {})
-          .finally(function () {
-            cacheRequestFinished = true;
-            showFailure();
-          });
-      }
-
-      function failLiveRequest() {
-        if (liveRequestFinished) return;
-        liveRequestFinished = true;
-        cleanup();
-        showFailure();
-      }
-
-      function cleanup() {
-        if (requestTimer) {
-          window.clearTimeout(requestTimer);
-          requestTimer = undefined;
-        }
-        if (requestScript && requestScript.parentNode) {
-          requestScript.parentNode.removeChild(requestScript);
-        }
-        try { delete window[callbackName]; } catch (error) { window[callbackName] = undefined; }
-      }
-
-      function requestLiveResponse() {
-        window[callbackName] = function (payload) {
-          if (liveRequestFinished) return;
-          liveRequestFinished = true;
-          try {
-            render(payload);
-            hasRendered = true;
-            liveResponseRendered = true;
-          } catch (error) {}
-          cleanup();
-          showFailure();
-        };
-
-        requestScript = document.createElement('script');
-        requestScript.src = endpoint;
-        requestScript.async = true;
-        requestScript.onerror = failLiveRequest;
-        document.head.appendChild(requestScript);
-        requestTimer = window.setTimeout(failLiveRequest, 12000);
-      }
-
-      if (hasRendered) cacheRequestFinished = true;
-      else loadCachedResponse();
-      requestLiveResponse();
     })();
   </script>
 </body>
