@@ -8,48 +8,18 @@
       "artist": "The Strokes"
     },
     {
-      "id": "601140633",
-      "title": "50/50",
+      "id": "269080567",
+      "title": "Alone, Together",
       "artist": "The Strokes"
     },
     {
-      "id": "302987576",
-      "title": "Meet Me in the Bathroom",
+      "id": "299741184",
+      "title": "Red Light",
       "artist": "The Strokes"
     },
     {
-      "id": "581797971",
-      "title": "Gratisfaction",
-      "artist": "The Strokes"
-    },
-    {
-      "id": "955572619",
-      "title": "Should Have Known Better",
-      "artist": "Sufjan Stevens"
-    },
-    {
-      "id": "1109715309",
-      "title": "Reckoner",
-      "artist": "Radiohead"
-    },
-    {
-      "id": "1109715469",
-      "title": "Jigsaw Falling Into Place",
-      "artist": "Radiohead"
-    },
-    {
-      "id": "581797973",
-      "title": "Life Is Simple In the Moonlight",
-      "artist": "The Strokes"
-    },
-    {
-      "id": "581797964",
-      "title": "Machu Picchu",
-      "artist": "The Strokes"
-    },
-    {
-      "id": "302987580",
-      "title": "The End Has No End",
+      "id": "1478664356",
+      "title": "Oblivius",
       "artist": "The Strokes"
     },
     {
@@ -63,23 +33,13 @@
       "artist": "The Strokes"
     },
     {
-      "id": "601140632",
-      "title": "80's Comedown Machine",
+      "id": "1498121953",
+      "title": "Not The Same Anymore",
       "artist": "The Strokes"
     },
     {
-      "id": "1440859484",
-      "title": "Milk It",
-      "artist": "Nirvana"
-    },
-    {
-      "id": "581797970",
-      "title": "Call Me Back",
-      "artist": "The Strokes"
-    },
-    {
-      "id": "955572618",
-      "title": "Death with Dignity",
+      "id": "955572621",
+      "title": "Drawn to the Blood",
       "artist": "Sufjan Stevens"
     },
     {
@@ -88,19 +48,14 @@
       "artist": "Radiohead"
     },
     {
-      "id": "955572620",
-      "title": "All of Me Wants All of You",
-      "artist": "Sufjan Stevens"
+      "id": "581797964",
+      "title": "Machu Picchu",
+      "artist": "The Strokes"
     },
     {
-      "id": "955572624",
-      "title": "The Only Thing",
-      "artist": "Sufjan Stevens"
-    },
-    {
-      "id": "328074597",
-      "title": "The Predatory Wasp of the Palisades Is Out to Get Us!",
-      "artist": "Sufjan Stevens"
+      "id": "581797971",
+      "title": "Gratisfaction",
+      "artist": "The Strokes"
     },
     {
       "id": "955572622",
@@ -123,8 +78,53 @@
       "artist": "Sufjan Stevens"
     },
     {
-      "id": "955572621",
-      "title": "Drawn to the Blood",
+      "id": "1109715469",
+      "title": "Jigsaw Falling Into Place",
+      "artist": "Radiohead"
+    },
+    {
+      "id": "581797973",
+      "title": "Life Is Simple In the Moonlight",
+      "artist": "The Strokes"
+    },
+    {
+      "id": "1109715309",
+      "title": "Reckoner",
+      "artist": "Radiohead"
+    },
+    {
+      "id": "601140632",
+      "title": "80's Comedown Machine",
+      "artist": "The Strokes"
+    },
+    {
+      "id": "269080438",
+      "title": "Is This It",
+      "artist": "The Strokes"
+    },
+    {
+      "id": "581797970",
+      "title": "Call Me Back",
+      "artist": "The Strokes"
+    },
+    {
+      "id": "955572624",
+      "title": "The Only Thing",
+      "artist": "Sufjan Stevens"
+    },
+    {
+      "id": "601140646",
+      "title": "Call It Fate, Call It Karma",
+      "artist": "The Strokes"
+    },
+    {
+      "id": "955572620",
+      "title": "All of Me Wants All of You",
+      "artist": "Sufjan Stevens"
+    },
+    {
+      "id": "955572619",
+      "title": "Should Have Known Better",
       "artist": "Sufjan Stevens"
     }
   ]
