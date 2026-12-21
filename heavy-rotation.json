@@ -13,6 +13,11 @@
       "artist": "The Strokes"
     },
     {
+      "id": "299740613",
+      "title": "Razorblade",
+      "artist": "The Strokes"
+    },
+    {
       "id": "299741184",
       "title": "Red Light",
       "artist": "The Strokes"
@@ -23,64 +28,14 @@
       "artist": "The Strokes"
     },
     {
-      "id": "581797969",
-      "title": "Games",
-      "artist": "The Strokes"
-    },
-    {
       "id": "1478664357",
       "title": "Threat of Joy",
       "artist": "The Strokes"
     },
     {
-      "id": "1498121953",
-      "title": "Not The Same Anymore",
+      "id": "1498121956",
+      "title": "Ode To The Mets",
       "artist": "The Strokes"
-    },
-    {
-      "id": "955572621",
-      "title": "Drawn to the Blood",
-      "artist": "Sufjan Stevens"
-    },
-    {
-      "id": "1109715165",
-      "title": "Nude",
-      "artist": "Radiohead"
-    },
-    {
-      "id": "581797964",
-      "title": "Machu Picchu",
-      "artist": "The Strokes"
-    },
-    {
-      "id": "581797971",
-      "title": "Gratisfaction",
-      "artist": "The Strokes"
-    },
-    {
-      "id": "955572622",
-      "title": "Eugene",
-      "artist": "Sufjan Stevens"
-    },
-    {
-      "id": "955572625",
-      "title": "Carrie & Lowell",
-      "artist": "Sufjan Stevens"
-    },
-    {
-      "id": "955572623",
-      "title": "Fourth of July",
-      "artist": "Sufjan Stevens"
-    },
-    {
-      "id": "955572626",
-      "title": "John My Beloved",
-      "artist": "Sufjan Stevens"
-    },
-    {
-      "id": "1109715469",
-      "title": "Jigsaw Falling Into Place",
-      "artist": "Radiohead"
     },
     {
       "id": "581797973",
@@ -88,13 +43,13 @@
       "artist": "The Strokes"
     },
     {
-      "id": "1109715309",
-      "title": "Reckoner",
-      "artist": "Radiohead"
+      "id": "581797969",
+      "title": "Games",
+      "artist": "The Strokes"
     },
     {
-      "id": "601140632",
-      "title": "80's Comedown Machine",
+      "id": "601140642",
+      "title": "Slow Animals",
       "artist": "The Strokes"
     },
     {
@@ -103,14 +58,64 @@
       "artist": "The Strokes"
     },
     {
+      "id": "601140633",
+      "title": "50/50",
+      "artist": "The Strokes"
+    },
+    {
+      "id": "299740914",
+      "title": "Fear of Sleep",
+      "artist": "The Strokes"
+    },
+    {
       "id": "581797970",
       "title": "Call Me Back",
       "artist": "The Strokes"
     },
     {
-      "id": "955572624",
-      "title": "The Only Thing",
+      "id": "955572619",
+      "title": "Should Have Known Better",
       "artist": "Sufjan Stevens"
+    },
+    {
+      "id": "581797971",
+      "title": "Gratisfaction",
+      "artist": "The Strokes"
+    },
+    {
+      "id": "1498121953",
+      "title": "Not The Same Anymore",
+      "artist": "The Strokes"
+    },
+    {
+      "id": "581797964",
+      "title": "Machu Picchu",
+      "artist": "The Strokes"
+    },
+    {
+      "id": "1498121950",
+      "title": "Why Are Sundays So Depressing",
+      "artist": "The Strokes"
+    },
+    {
+      "id": "601140632",
+      "title": "80's Comedown Machine",
+      "artist": "The Strokes"
+    },
+    {
+      "id": "1109715309",
+      "title": "Reckoner",
+      "artist": "Radiohead"
+    },
+    {
+      "id": "1109715469",
+      "title": "Jigsaw Falling Into Place",
+      "artist": "Radiohead"
+    },
+    {
+      "id": "1498121718",
+      "title": "Selfless",
+      "artist": "The Strokes"
     },
     {
       "id": "601140646",
@@ -120,11 +125,6 @@
     {
       "id": "955572620",
       "title": "All of Me Wants All of You",
-      "artist": "Sufjan Stevens"
-    },
-    {
-      "id": "955572619",
-      "title": "Should Have Known Better",
       "artist": "Sufjan Stevens"
     }
   ]
